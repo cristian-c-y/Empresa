@@ -72,6 +72,13 @@ public class Empresa {
                 .findFirst();
     }
 
+    public Empleado buscarPorDocumento(String documento) {
+        return listaEmpleados.stream()
+                .filter(empleado -> empleado.getDocumento().equals(documento))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("No se encontró un empleado con el documento: " + documento));
+    }
+
     public void mostrarEmpleados(){
         listaEmpleados.
                 forEach(empleado -> JOptionPane.showMessageDialog(null, empleado.toString()));
@@ -99,6 +106,19 @@ public class Empresa {
                     .map (Objects::toString)
                 .reduce("", (acum, r) -> acum + r + "\n");
         JOptionPane.showMessageDialog(null, resumen);
+    }
+
+    public List<Empleado> empleadosConSalarioMayorA(double monto){
+        return listaEmpleados.stream()
+                .filter(empleado -> empleado.calcularSalarioNeto() > monto)
+                .toList();
+    }
+
+    public List<Empleado> empleadoTemporaleMasDe100Horas(){
+        return listaEmpleados.stream()
+                .filter(e -> e instanceof EmpleadoTemporal Temp
+                && Temp.getDiasTrabajados() > 100)
+                .toList();
     }
 
     @Override
