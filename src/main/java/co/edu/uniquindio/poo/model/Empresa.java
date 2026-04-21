@@ -114,10 +114,13 @@ public class Empresa {
                 .toList();
     }
 
-    public List<Empleado> empleadoTemporaleMasDe100Horas(){
+    public List<Empleado> empleadoTemporalMasDe100Horas(){
+        final int HORAS_POR_DIA = 8;
+        final int LIMITE_HORAS = 100;
+
         return listaEmpleados.stream()
                 .filter(e -> e instanceof EmpleadoTemporal Temp
-                && Temp.getDiasTrabajados() > 100)
+                && (Temp.getDiasTrabajados() * HORAS_POR_DIA) > LIMITE_HORAS)
                 .toList();
     }
 
